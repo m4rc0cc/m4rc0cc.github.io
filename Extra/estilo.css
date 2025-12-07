@@ -1,0 +1,312 @@
+/* --- ESTILOS GENERALES --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1 {
+    color: #333;
+    margin-top: 20px;
+}
+
+/* --- CONTENEDORES DE PANTALLA --- */
+/* El truco: Tenemos 3 contenedores, pero solo mostramos 1 a la vez */
+.screen-container {
+    display: none;
+    /* Ocultos por defecto */
+    width: 90%;
+    max-width: 1000px;
+    padding: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+/* Solo el menú principal es visible al inicio */
+#menu-principal {
+    display: block;
+    text-align: center;
+}
+
+/* Grid para organizar las tarjetas */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* Animación de entrada suave */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- BOTONES DE CATEGORÍA (GRANDES) --- */
+.category-btn {
+    background: white;
+    border: none;
+    border-radius: 20px;
+    padding: 40px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #444;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 300px;
+    margin: 20px auto;
+    /* Centrado */
+}
+
+.category-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    background-color: #fafafa;
+}
+
+.cat-icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+/* --- BOTÓN REGRESAR AL MENÚ --- */
+.back-to-menu {
+    padding: 10px 20px;
+    background-color: #747d8c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.back-to-menu:hover {
+    background-color: #57606f;
+}
+
+/* --- ESTILO DE LAS TARJETAS DE FIGURAS  --- */
+.card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* CONTENIDO OCULTO FORMULARIOS */
+.card-content {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease 0.3s;
+    padding: 40px;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* ESTADO EXPANDIDO */
+.card.active {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    cursor: default;
+    transform: none;
+    border-radius: 0;
+    justify-content: flex-start;
+    padding-top: 50px;
+    overflow-y: auto;
+}
+
+.card.active .card-content {
+    display: block;
+    opacity: 1;
+}
+
+/* BOTÓN CERRAR TARJETA */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #ff4757;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    z-index: 1001;
+}
+
+.card.active .close-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FORMULARIOS */
+input {
+    padding: 10px;
+    margin: 10px 0;
+    width: 80%;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+button.calc-btn {
+    padding: 10px 20px;
+    background-color: #2ed573;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button.calc-btn:hover {
+    background-color: #26af61;
+}
+
+.result {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+/* Bordes de color */
+#card-3D {
+    border-bottom: 5px solid #88C8DD;
+}
+
+#card-2D {
+    border-bottom: 5px solid #9D88DD;
+}
+
+#card-cubo {
+    border-bottom: 5px solid #889DDD;
+}
+
+#card-esfera {
+    border-bottom: 5px solid #5C79D1;
+}
+
+#card-cilindro {
+    border-bottom: 5px solid #385CC7;
+}
+
+#Piramides {
+    border-bottom: 5px solid #243B7F;
+}
+
+#Prismas {
+    border-bottom: 5px solid #2E4BA3;
+}
+
+#card-prisma-triangular {
+    border-bottom: 5px solid #6D7DAD;
+}
+
+#card-prisma-cuadrangular {
+    border-bottom: 5px solid #5C6EA3;
+}
+
+#card-prisma-pentagonal {
+    border-bottom: 5px solid #4B5A86;
+}
+
+#card-prisma-hexagonal {
+    border-bottom: 5px solid #3B4668;
+}
+
+#card-piramide-triangular {
+    border-bottom: 5px solid #7D8AB0;
+}
+
+#card-piramide-cuadrangular {
+    border-bottom: 5px solid #61709E;
+}
+
+#card-piramide-pentagonal {
+    border-bottom: 5px solid #57658F;
+}
+
+#card-piramide-hexagonal {
+    border-bottom: 5px solid #3E4865;
+}
+
+#card-triangulo {
+    border-bottom: 5px solid #CCA8E1;
+}
+
+#card-cuadrado {
+    border-bottom: 5px solid #B886D5;
+}
+
+#card-rectangulo {
+    border-bottom: 5px solid #A464C9;
+}
+
+#card-romboide {
+    border-bottom: 5px solid #863EB0;
+}
+
+#card-rombo {
+    border-bottom: 5px solid #76369B;
+}
+
+#card-trapecio {
+    border-bottom: 5px solid #5C2A79;
+}
+
+#card-poligono-regular {
+    border-bottom: 5px solid #421E57;
+}
+
+#card-circulo {
+    border-bottom: 5px solid #281335;
+}

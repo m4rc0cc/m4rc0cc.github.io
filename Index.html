@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Extra/icono.ico" />
+    <link rel="stylesheet" type="text/css" href="Extra/estilo.css" />
+    <title>Calculadora Geométrica Multinivel</title>
+    <style>
+        
+    </style>
+</head>
+<noscript>El servicio para JavaScript de su navegador se encuentra apagado, por favor enciendalo</noscript>
+<body>
+
+    <h1>Calculadora Geométrica</h1>
+
+    <div id="menu-principal" class="screen-container">
+        <p>Selecciona el tipo de figura que deseas calcular:</p>
+        <br><p>*Nota*: Las formulas estan hechas para figuras regulares, los datos pueden variar</p>
+
+        <button class="category-btn" id="card-3D" onclick="mostrarPantalla('figuras-3d')">
+            <div class="cat-icon">🧊</div>
+            Figuras 3D
+        </button>
+
+        <button class="category-btn" id="card-2D" onclick="mostrarPantalla('figuras-2d')">
+            <div class="cat-icon">📐</div>
+            Figuras 2D
+        </button>
+    </div>
+
+    <div id="figuras-3d" class="screen-container">
+        <button class="back-to-menu" onclick="volverAlMenu()">⬅ Volver al Inicio</button>
+        <h2>Figuras 3D</h2>
+        <div class="grid">
+
+            <div class="card" id="card-cubo" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Cubo.png" alt="imagen"></div>
+                <div class="card-title">Cubo</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Cubo</h2>
+                    <input type="number" id="lado-cubo" placeholder="Lado del cubo (cm)">
+                    <br><button class="calc-btn" onclick="calcularCubo()">Calcular</button>
+                    <div class="result" id="res-cubo"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-esfera" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Esfera.png" alt="imagen"></div>
+                <div class="card-title">Esfera</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Esfera</h2>
+                    <input type="number" id="radio-esfera" placeholder="Radio de la esfera (cm)">
+                    <br><button class="calc-btn" onclick="calcularEsfera()">Calcular</button>
+                    <div class="result" id="res-esfera"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-cilindro" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Cilindro.png" alt="imagen"></div>
+                <div class="card-title">Cilindro</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Cilindro</h2>
+                    <input type="number" id="radio-cilindro" placeholder="Radio (cm)">
+                    <input type="number" id="altura-cilindro" placeholder="Altura (cm)">
+                    <br><button class="calc-btn" onclick="calcularCilindro()">Calcular</button>
+                    <div class="result" id="res-cilindro"></div>
+                </div>
+            </div>
+
+            <div class="card" id="Prismas" onclick="mostrarPantalla('prismas')">
+                <div class="card-icon"><img src="Extra/Prisma.png" alt="imagen"></div>
+                <div class="card-title">Prismas</div>
+            </div>
+
+            <div class="card" id="Piramides" onclick="mostrarPantalla('piramides')">
+                <div class="card-icon"><img src="Extra/Piramide.png" alt="imagen"></div>
+                <div class="card-title">Piramides</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="prismas" class="screen-container">
+        <button class="back-to-menu" onclick="regresarAtras()">⬅ Volver atras</button>
+        <h2>Prismas</h2>
+        <div class="grid">
+
+            <div class="card" id="card-prisma-triangular" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Prisma-Triangular.png" alt="imagen"></div>
+                <div class="card-title">Prisma triangular</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Prisma triangular</h2>
+                    <input type="number" id="lado-prisma-triangular" placeholder="Base del triangulo (cm)">
+                    <input type="number" id="altura-base-prisma-triangular" placeholder="Altura de la base del triangulo (cm)">
+                    <input type="number" id="altura-prisma-triangular" placeholder="Altura (cm)">
+                    <br><button class="calc-btn" onclick="calcularPrismaTriangular()">Calcular</button>
+                    <div class="result" id="res-prisma-triangular"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-prisma-cuadrangular" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Prisma-Cuadrangular.png" alt="imagen"></div>
+                <div class="card-title">Prisma cuadrangular</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Prisma cuadrangular</h2>
+                    <input type="number" id="lado-prisma-cuadrangular" placeholder="Ingrese el lado de la base (cm)">
+                    <input type="number" id="altura-prisma-cuadrangular" placeholder="Altura del prisma (cm)">
+                    <br><button class="calc-btn" onclick="calcularPrismaCuadrangular()">Calcular</button>
+                    <div class="result" id="res-prisma-cuadrangular"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-prisma-pentagonal" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Prisma-Pentagonal.png" alt="imagen"></div>
+                <div class="card-title">Prisma pentagonal</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Prisma pentagonal</h2>
+                    <input type="number" id="arista-prisma-pentagonal" placeholder="Arista / Lado (cm)">
+                    <input type="number" id="altura-prisma-pentagonal" placeholder="Altura (cm)">
+                    <br><button class="calc-btn" onclick="calcularPrismaPentagonal()">Calcular</button>
+                    <div class="result" id="res-prisma-pentagonal"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-prisma-hexagonal" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Prisma-Hexagonal.png" alt="imagen"></div>
+                <div class="card-title">Prisma hexagonal</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Prisma hexagonal</h2>
+                    <input type="number" id="arista-prisma-hexagonal" placeholder="Arista / Lado (cm)">
+                    <input type="number" id="altura-prisma-hexagonal" placeholder="Altura (cm)">
+                    <br><button class="calc-btn" onclick="calcularPrismaHexagonal()">Calcular</button>
+                    <div class="result" id="res-prisma-hexagonal"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div id="piramides" class="screen-container">
+        <button class="back-to-menu" onclick="regresarAtras()">⬅ Volver atras</button>
+        <h2>Piramides</h2>
+        <div class="grid">
+
+            <div class="card" id="card-piramide-triangular" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Piramide-Triangular.png" alt="imagen"></div>
+                <div class="card-title">Piramide triangular</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Piramide triangular</h2>
+                    <input type="number" id="base-piramide-triangular" placeholder="Lado de la base (cm)">
+                    <input type="number" id="alturaBase-piramide-triangular" placeholder="Altura de la base (cm)">
+                    <input type="number" id="altura-piramide-triangular" placeholder="Altura de la piramide (cm)">
+                    <br><button class="calc-btn" onclick="calcularPiramideTriangular()">Calcular</button>
+                    <div class="result" id="res-piramide-cuadrangular"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-piramide-cuadrangular" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Piramide-Cuadrangular.png" alt="imagen"></div>
+                <div class="card-title">Piramide cuadrangular</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Piramide cuadrangular</h2>
+                    <input type="number" id="lado-piramide-cuadrangular" placeholder="Lado de la base (cm)">
+                    <input type="number" id="altura-piramide-cuadrangular" placeholder="Altura de la piramide (cm)">
+                    <br><button class="calc-btn" onclick="calcularPiramideCuadrangular()">Calcular</button>
+                    <div class="result" id="res-piramide-cuadrangular"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-piramide-pentagonal" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Piramide-Pentagonal.png" alt="imagen"></div>
+                <div class="card-title">Piramide pentagonal</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Piramide pentagonal</h2>
+                    <input type="number" id="arista-prisma-pentagonal" placeholder="Lado de la base (cm)">
+                    <input type="number" id="altura-prisma-pentagonal" placeholder="Altura de la piramide (cm)">
+                    <br><button class="calc-btn" onclick="calcularPiramidePentagonal()">Calcular</button>
+                    <div class="result" id="res-piramide-pentagonal"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-piramide-hexagonal" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Piramide-Hexagonal.png" alt="imagen"></div>
+                <div class="card-title">Piramide hexagonal</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Piramide hexagonal</h2>
+                    <input type="number" id="arista-prisma-hexagonal" placeholder="Lado de la base (cm)">
+                    <input type="number" id="altura-prisma-hexagonal" placeholder="Altura de la piramide (cm)">
+                    <br><button class="calc-btn" onclick="calcularPiramideHexagonal()">Calcular</button>
+                    <div class="result" id="res-piramide-hexagonal"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div id="figuras-2d" class="screen-container">
+        <button class="back-to-menu" onclick="volverAlMenu()">⬅ Volver al Inicio</button>
+        <h2>Figuras 2D</h2>
+        <div class="grid">
+
+            <div class="card" id="card-triangulo" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Triangulo.png" alt="imagen"></div>
+                <div class="card-title">Triángulo</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Triángulo</h2>
+                    <input type="number" id="base-triangulo" placeholder="Base (cm)">
+                    <input type="number" id="altura-triangulo" placeholder="Altura (cm)">
+                    <br><button class="calc-btn" onclick="calcularTriangulo()">Calcular</button>
+                    <div class="result" id="res-triangulo"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-cuadrado" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Cuadrado.png" alt="imagen"></div>
+                <div class="card-title">Cuadrado</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Cuadrado</h2>
+                    <input type="number" id="lado-cuadrado" placeholder="Lado (cm)">
+                    <br><button class="calc-btn" onclick="calcularCuadrado()">Calcular</button>
+                    <div class="result" id="res-cuadrado"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-rectangulo" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Rectangulo.png" alt="imagen"></div>
+                <div class="card-title">Rectangulo</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Rectangulo</h2>
+                    <input type="number" id="base-rectangulo" placeholder="Base (cm)">
+                    <input type="number" id="altura-rectangulo" placeholder="Altura (cm)">
+                    <br><button class="calc-btn" onclick="calcularRectangulo()">Calcular</button>
+                    <div class="result" id="res-rectangulo"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-romboide" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Romboide.png" alt="imagen"></div>
+                <div class="card-title">Romboide</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Romboide</h2>
+                    <input type="number" id="base-romboide" placeholder="Base (cm)">
+                    <input type="number" id="altura-romboide" placeholder="Altura (cm)">
+                    <br><button class="calc-btn" onclick="calcularRomboide()">Calcular</button>
+                    <div class="result" id="res-romboide"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-rombo" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Rombo.png" alt="imagen"></div>
+                <div class="card-title">Rombo</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Rombo</h2>
+                    <input type="number" id="diagonal-mayor-rombo" placeholder="Diagonal mayor (cm)">
+                    <input type="number" id="diagonal-menor-rombo" placeholder="Diagonal menor (cm)">
+                    <input type="number" id="lado-rombo" placeholder="Lado del rombo (cm)">
+                    <br><button class="calc-btn" onclick="calcularRombo()">Calcular</button>
+                    <div class="result" id="res-rombo"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-trapecio" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Trapecio.png" alt="imagen"></div>
+                <div class="card-title">Trapecio</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Trapecio</h2>
+                    <input type="number" id="base-mayor-trapecio" placeholder="Base mayor (cm)">
+                    <input type="number" id="base-menor-trapecio" placeholder="Base menor (cm)">
+                    <input type="number" id="altura-trapecio" placeholder="Altura (cm)">
+                    <input type="number" id="lado-lateral-trapecio" placeholder="Lado lateral (cm)">
+                    <br><button class="calc-btn" onclick="calcularTrapecio()">Calcular</button>
+                    <div class="result" id="res-trapecio"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-poligono-regular" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/PoligonoR.png" alt="imagen"></div>
+                <div class="card-title">Poligono regular</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Poligono regular</h2>
+                    <input type="number" id="lado-poligono-regular" placeholder="Lado (cm)">
+                    <br><button class="calc-btn" onclick="calcularPRegular()">Calcular</button>
+                    <div class="result" id="res-PRegular"></div>
+                </div>
+            </div>
+
+            <div class="card" id="card-circulo" onclick="expandCard(this)">
+                <button class="close-btn" onclick="closeCard(event, this)">✕</button>
+                <div class="card-icon"><img src="Extra/Circulo.png" alt="imagen"></div>
+                <div class="card-title">Circulo</div>
+                <div class="card-content" onclick="stopProp(event)">
+                    <h2>Circulo</h2>
+                    <input type="number" id="radio-circulo" placeholder="Radio (cm)">
+                    <br><button class="calc-btn" onclick="calcularCirculo()">Calcular</button>
+                    <div class="result" id="res-circulo"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="Extra/scrpit.js"></script>
+</body>
+
+</html>
